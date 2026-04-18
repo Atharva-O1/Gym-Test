@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bluerock Fitness | Real Results in Nagpur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg: #050505; --surface: #121212; --surface-light: #1e1e1e; --blue: #1D4ED8; --blue-hover: #2563EB; --text: #F3F4F6; --text-muted: #9CA3AF; --success: #10B981; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+        
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        .section { padding: 5rem 0; }
+        .text-center { text-align: center; }
+        .grid { display: grid; gap: 2rem; }
+        
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; text-transform: uppercase; }
+        h2 { font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 1rem; text-transform: uppercase; }
+        .highlight { color: var(--blue); }
+        .urgency-text { color: #FBBF24; font-weight: 600; margin: 1rem 0; display: inline-flex; align-items: center; gap: 8px; background: rgba(251, 191, 36, 0.1); padding: 8px 16px; border-radius: 4px; }
+        
+        .btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; padding: 16px 32px; background: var(--blue); color: #fff; text-decoration: none; border-radius: 4px; font-weight: 600; border: none; cursor: pointer; transition: 0.3s; width: 100%; max-width: 300px; }
+        .btn-outline { background: transparent; border: 2px solid var(--blue); }
+        .btn:hover { background: var(--blue-hover); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(29, 78, 216, 0.4); }
+        .btn-outline:hover { background: var(--blue); }
+
+        nav { position: fixed; top: 0; width: 100%; background: rgba(5,5,5,0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 0; border-bottom: 1px solid var(--surface-light); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; text-decoration: none; color: #fff; }
+        .nav-links { display: none; gap: 2rem; }
+        .nav-links a { color: var(--text); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--blue); }
+
+        #hero { min-height: 100vh; display: flex; align-items: center; background: linear-gradient(to right, rgba(5,5,5,0.95), rgba(5,5,5,0.4)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop') center/cover; padding-top: 80px; }
+        .hero-btns { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+        
+        .card { background: var(--surface); padding: 2rem; border-radius: 8px; border: 1px solid var(--surface-light); transition: 0.3s; }
+        .card:hover { border-color: var(--blue); }
+        .card i { font-size: 2.5rem; color: var(--blue); margin-bottom: 1rem; }
+        .card h3 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+        
+        .before-after { display: flex; gap: 10px; margin-bottom: 1rem; }
+        .before-after div { flex: 1; height: 150px; background: var(--surface-light); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--text-muted); }
+
+        #offer-banner { background: var(--blue); padding: 3rem 0; text-align: center; }
+        #offer-banner .btn { background: var(--bg); color: #fff; }
+
+        .form-control { width: 100%; padding: 16px; margin-bottom: 1rem; background: var(--surface-light); border: 1px solid #333; color: #fff; border-radius: 4px; font-size: 1rem; }
+        .form-control:focus { outline: none; border-color: var(--blue); }
+        .map-container iframe { width: 100%; height: 350px; border: none; border-radius: 8px; }
+        
+        /* Floating Elements */
+        .float-wa { position: fixed; bottom: 90px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; transition: 0.3s; text-decoration: none; }
+        .float-wa:hover { transform: scale(1.1); }
+        
+        .mobile-bar { display: none; position: fixed; bottom: 0; width: 100%; background: var(--surface); padding: 10px; border-top: 1px solid var(--surface-light); z-index: 999; gap: 10px; }
+        .mobile-bar .btn { padding: 12px; margin: 0; max-width: 100%; flex: 1; font-size: 0.9rem; }
+
+        /* Scroll Animation */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media(min-width: 768px) {
+            .nav-links { display: flex; }
+            .nav-container .btn { width: auto; padding: 10px 20px; }
+            .hero-btns { flex-direction: row; }
+            .grid-2 { grid-template-columns: 1fr 1fr; }
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+            .grid-4 { grid-template-columns: repeat(4, 1fr); }
+            .float-wa { bottom: 30px; right: 30px; }
+        }
+        @media(max-width: 767px) { body { padding-bottom: 70px; } .mobile-bar { display: flex; } }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">BLUEROCK <span class="highlight">FITNESS</span></a>
+            <div class="nav-links">
+                <a href="#solution">Why Us</a>
+                <a href="#programs">Programs</a>
+                <a href="#pricing">Membership</a>
+            </div>
+            <a href="#contact" class="btn" style="max-width: 150px;">Join Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero">
+        <div class="container reveal">
+            <h1>Stop Guessing. <br><span class="highlight">Start Transforming.</span></h1>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--text-muted); max-width: 600px;">
+                Build muscle, burn stubborn fat, and reclaim your energy with Nagpur’s most results-driven gym. We provide the blueprint, you put in the work.
+            </p>
+            <div class="urgency-text"><i class="fa-solid fa-fire"></i> Only 12 Free Trial Slots Left This Week</div>
+            <div class="hero-btns">
+                <a href="#contact" class="btn">Claim Free Trial <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="https://wa.me/919876543210" class="btn btn-outline"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pain to Solution -->
+    <section class="section" id="solution" style="background: var(--surface-light);">
+        <div class="container grid grid-2 align-center reveal">
+            <div>
+                <h2>Tired of Putting in Effort with <span class="highlight">Zero Results?</span></h2>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.1rem;">
+                    Most people quit the gym because they lack structure. Low energy, inconsistent routines, and crowded gyms kill momentum. At Bluerock Fitness, we eliminate the guesswork.
+                </p>
+                <ul style="list-style: none; color: var(--text); gap: 10px; display: grid;">
+                    <li><i class="fa-solid fa-check highlight"></i> 100% Tailored Workout Plans</li>
+                    <li><i class="fa-solid fa-check highlight"></i> Certified Coaches Monitoring Your Form</li>
+                    <li><i class="fa-solid fa-check highlight"></i> Uncrowded, Premium Training Environment</li>
+                </ul>
+            </div>
+            <div class="grid grid-2">
+                <div class="card text-center"><i class="fa-solid fa-weight-scale"></i><h3>Fat Loss</h3></div>
+                <div class="card text-center"><i class="fa-solid fa-dumbbell"></i><h3>Muscle Gain</h3></div>
+                <div class="card text-center"><i class="fa-solid fa-apple-whole"></i><h3>Diet Plans</h3></div>
+                <div class="card text-center"><i class="fa-solid fa-heart-pulse"></i><h3>Endurance</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer Banner -->
+    <section id="offer-banner" class="reveal">
+        <div class="container text-center">
+            <h2 style="color: #fff;">Get a 3-Day Free Trial + Diet Consultation</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.2rem;">Experience the Bluerock difference before you commit. No credit card required.</p>
+            <a href="#contact" class="btn">Book My Free Trial Now</a>
+        </div>
+    </section>
+
+    <!-- Transformations & Testimonials -->
+    <section class="section text-center" id="results">
+        <div class="container reveal">
+            <h2>Real Results. <span class="highlight">Real Members.</span></h2>
+            <p style="color: var(--text-muted); margin-bottom: 3rem;">Don't just take our word for it. Look at what our members achieved.</p>
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="before-after">
+                        <div>BEFORE</div><div style="background: var(--surface); border: 2px solid var(--blue);">AFTER</div>
+                    </div>
+                    <p>"Lost 14kg in 5 months! The structured diet and accountability from trainers changed my life entirely."</p>
+                    <h4 style="margin-top: 1rem; color: var(--blue);">- Rahul M.</h4>
+                </div>
+                <div class="card">
+                    <div class="before-after">
+                        <div>BEFORE</div><div style="background: var(--surface); border: 2px solid var(--blue);">AFTER</div>
+                    </div>
+                    <p>"I was intimidated by lifting, but the coaches guided me. I've gained 6kg of muscle and fixed my posture!"</p>
+                    <h4 style="margin-top: 1rem; color: var(--blue);">- Sneha K.</h4>
+                </div>
+                <div class="card">
+                    <div class="before-after">
+                        <div>BEFORE</div><div style="background: var(--surface); border: 2px solid var(--blue);">AFTER</div>
+                    </div>
+                    <p>"Best equipment in Nagpur. The environment is for serious people who actually want to train hard and grow."</p>
+                    <h4 style="margin-top: 1rem; color: var(--blue);">- Amit T.</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Strategy -->
+    <section class="section" id="pricing" style="background: var(--surface-light);">
+        <div class="container text-center reveal">
+            <h2>Flexible <span class="highlight">Memberships</span></h2>
+            <p style="color: var(--text-muted); margin-bottom: 3rem;">We don't do hidden fees. Choose a plan that fits your exact goals.</p>
+            <div class="grid grid-3">
+                <div class="card">
+                    <h3>Basic Access</h3>
+                    <p style="margin: 1rem 0;">Perfect for self-guided lifters.</p>
+                    <ul style="list-style: none; text-align: left; margin-bottom: 2rem;">
+                        <li><i class="fa-solid fa-check highlight"></i> Full Gym Access</li>
+                        <li><i class="fa-solid fa-check highlight"></i> Locker Rooms</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Enquire Now</a>
+                </div>
+                <div class="card" style="border: 2px solid var(--blue); transform: scale(1.05);">
+                    <div style="background: var(--blue); color: #fff; padding: 5px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 1rem;">MOST POPULAR</div>
+                    <h3>Results Plan</h3>
+                    <p style="margin: 1rem 0;">Ideal for maximum transformation.</p>
+                    <ul style="list-style: none; text-align: left; margin-bottom: 2rem;">
+                        <li><i class="fa-solid fa-check highlight"></i> Everything in Basic</li>
+                        <li><i class="fa-solid fa-check highlight"></i> Custom Diet Plan</li>
+                        <li><i class="fa-solid fa-check highlight"></i> 2 PT Sessions / Month</li>
+                    </ul>
+                    <a href="#contact" class="btn">Enquire Now</a>
+                </div>
+                <div class="card">
+                    <h3>Personal Coaching</h3>
+                    <p style="margin: 1rem 0;">1-on-1 dedicated attention.</p>
+                    <ul style="list-style: none; text-align: left; margin-bottom: 2rem;">
+                        <li><i class="fa-solid fa-check highlight"></i> Elite Trainer Access</li>
+                        <li><i class="fa-solid fa-check highlight"></i> Daily Progress Tracking</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Enquire Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Lead Form -->
+    <section class="section" id="contact">
+        <div class="container reveal">
+            <h2 class="text-center">Take The <span class="highlight">First Step</span></h2>
+            <p class="text-center urgency-text" style="display: block; width: fit-content; margin: 0 auto 3rem;"><i class="fa-solid fa-clock"></i> Limited slots for free trials this week!</p>
+            
+            <div class="grid grid-2">
+                <div class="card" style="background: var(--surface-light);">
+                    <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Secure Your Spot</h3>
+                    <form id="leadForm">
+                        <input type="text" id="name" class="form-control" required placeholder="Full Name">
+                        <input type="tel" id="phone" class="form-control" required pattern="[0-9]{10}" placeholder="Phone Number (10 digits)">
+                        <select id="goal" class="form-control" required>
+                            <option value="" disabled selected>What is your primary goal?</option>
+                            <option value="Fat Loss">Fat Loss</option>
+                            <option value="Muscle Gain">Muscle Gain & Strength</option>
+                            <option value="General Health">General Health</option>
+                        </select>
+                        <button type="submit" class="btn" id="submitBtn">Get My Free Trial</button>
+                        <p id="formFeedback" style="display: none; margin-top: 10px; color: var(--success); font-weight: bold;"><i class="fa-solid fa-circle-check"></i> Request received! We will call you shortly.</p>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 1rem;">Visit Bluerock Fitness</h3>
+                    <p style="margin-bottom: 1rem; color: var(--text-muted);"><i class="fa-solid fa-location-dot highlight"></i> Plot No.183, Super Pride Building, Mankapur Ring Rd, Near Jaripatka Police Station, Nagpur 440014</p>
+                    <div class="map-container">
+                        <!-- Valid Nagpur Google Map Embed -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.0890595368287!2d79.09088721093799!3d21.188620780419743!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4c1ab36126cbf%3A0x76fdf0b94d6779b6!2sBluerock%20Fitness!5e0!3m2!1sen!2sin!4v1776493689002!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/919876543210" class="float-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="mobile-bar">
+        <a href="tel:+919876543210" class="btn btn-outline" style="background: var(--surface); color: var(--text); border-color: var(--surface-light);"><i class="fa-solid fa-phone"></i> Call Now</a>
+        <a href="#contact" class="btn"><i class="fa-solid fa-bolt"></i> Free Trial</a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Form UX Improvement
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const feedback = document.getElementById('formFeedback');
+            
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+            btn.style.opacity = '0.8';
+            
+            // Simulate API Call
+            setTimeout(() => {
+                btn.style.display = 'none';
+                feedback.style.display = 'block';
+                this.reset();
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
